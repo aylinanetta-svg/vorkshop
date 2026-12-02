@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Воркшоп: екран ведучого</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="pres">
+<div id="pres">
+  <div id="stage"><img id="slideImg" alt="Слайд"></div>
+  <div id="linkBar" class="hide">Голосувати з комп’ютера: <b id="linkTxt"></b></div>
+  <div id="timerChip" class="hide"><small id="tLab"></small><span id="tVal">0:00</span></div>
+  <div id="panel" class="hide"><header><h2 id="ptitle"></h2><button id="pclose" title="Сховати (R)">✕</button></header><div id="pbody"></div></div>
+  <div id="tmenu" class="menu hide"></div>
+  <div id="qr" class="hide"><div class="card"><div id="qrbox"></div><div>
+    <h2>Приєднуйтеся з телефона або ноутбука</h2>
+    <ol><li>Скануйте QR-код або відкрийте посилання.</li><li>Реєстрація не потрібна.</li><li>Голосуйте та працюйте в команді — результати з’являться на цьому екрані.</li></ol>
+    <p style="margin:10px 0 4px;font-weight:800;color:var(--bd)">З комп’ютера — відкрийте в браузері:</p>
+    <div class="url" id="joinUrl"></div>
+    <p style="margin:12px 0 0"><button id="qrClose" style="background:var(--bd);color:#fff">Зрозуміло</button> <button id="copyJ" style="background:#fff;color:var(--bd);border:2px solid var(--line)">Копіювати посилання</button></p>
+  </div></div></div>
+  <div id="tb">
+    <button id="prev" title="Назад (←)">◀</button><span class="num" id="num">1 / 34</span><button id="next" title="Далі (→)">▶</button>
+    <button id="bRes" title="Результати (R)">📊 Результати</button>
+    <button id="bTimer" title="Таймер">⏱ Таймер</button>
+    <button id="bQR" title="Як приєднатися">📱 QR</button>
+    <button id="bLink" title="Показати посилання на слайді (L)">🔗 Посилання</button>
+    <button id="bSum" title="Сторінка підсумків у новій вкладці">🧾 Підсумки</button>
+    <span class="cnt"><span class="dot" id="dbDot"></span><span id="cnt">0 учасників</span></span>
+    <button id="bAll" title="Слайди з інтерактивом і очищення">☰</button>
+    <button id="bFs" title="Повний екран (F)">⛶</button>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>if(!window.mqtt)document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"><\/script>')</script>
+<script src="app.js"></script>
+</body>
+</html>

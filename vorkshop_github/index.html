@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Воркшоп: голосування учасника</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="part" style="background:var(--paper)">
+<div id="part">
+  <div class="top"><span id="net" title="Зв’язок"></span><b>Воркшоп «Головне про Закон України „Про академічну доброчесність“»</b><span class="ptimer hide" id="pTimer"></span></div>
+  <div class="tabs"><button id="tabNow" class="on">Завдання зараз</button><button id="tabTeam">Моя команда</button></div>
+  <div class="wrap" id="pwrap"><div class="info">Підключення…</div></div>
+</div>
+<script src="config.js"></script>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>if(!window.mqtt)document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"><\/script>')</script>
+<script src="app.js"></script>
+</body>
+</html>
