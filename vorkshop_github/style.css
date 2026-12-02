@@ -147,3 +147,5 @@ body.sum{background:var(--paper)}
 
 #linkBar{position:absolute;z-index:4;top:8px;left:12px;max-width:60vw;background:rgba(255,250,240,.96);border:3px solid var(--y);border-radius:14px;padding:6px 14px;font-weight:800;color:var(--bd);font-size:clamp(14px,1.3vw,22px);box-shadow:0 6px 20px rgba(0,0,0,.3);overflow-wrap:anywhere}
 #linkBar b{color:var(--b)}
+
+.tabs button{padding:8px 6px;font-size:15px}

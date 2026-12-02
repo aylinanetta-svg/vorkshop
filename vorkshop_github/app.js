@@ -339,13 +339,14 @@ function tick(){
 }
 
 /* ---------------- PARTICIPANT ---------------- */
-let tab = "now", lastKey = "", draft = {}, saveT = {};
+let tab = "now", lastKey = "", draft = {}, saveT = {}, pick = 0;
 function startPart(){
   mode = "part";
   const saved = ls.get("dw_my_" + ROOM); if(saved && typeof saved === "object"){ myDoc = saved; myDoc.a = myDoc.a || {}; }
   myDoc.seen = now(); saveMine();
   $("tabNow").onclick = () => { tab = "now"; renderPart(true); };
   $("tabTeam").onclick = () => { tab = "team"; renderPart(true); };
+  $("tabAll").onclick = () => { tab = "all"; pick = 0; renderPart(true); };
   renderPart(true); tick();
 }
 function saveMine(){ ls.set("dw_my_" + ROOM, myDoc); pub("a/" + pid, myDoc); }
@@ -355,14 +356,24 @@ function saveAns(s, v){ myDoc.a = Object.assign({}, myDoc.a, {[s]: {v, t: now()}
 function netNote(){ return online ? "" : '<div class="warn">Немає зв’язку з сервером. Відповідь збережено на пристрої й буде надіслано, щойно з’явиться інтернет.</div>'; }
 function renderPart(force){
   if(mode !== "part") return;
-  $("tabNow").classList.toggle("on", tab === "now"); $("tabTeam").classList.toggle("on", tab === "team");
+  $("tabNow").classList.toggle("on", tab === "now"); $("tabTeam").classList.toggle("on", tab === "team"); $("tabAll").classList.toggle("on", tab === "all");
   $("net").classList.toggle("ok", online);
   const w = $("pwrap");
   if(tab === "team"){ if(force || !w.querySelector("textarea")) renderTeam(w); else updateTeamLive(); return; }
-  const s = state.slide, c = S[s], key = s + "|" + since(s) + "|" + online;
+  if(tab === "all" && !pick){
+    if(!force) return;
+    const list = Object.keys(S).filter(k => !["teams","pitch"].includes(S[k].type));
+    w.innerHTML = netNote() + '<p class="q">Усі опитування та завдання</p><p class="meta">Оберіть будь-яке — відповідь одразу з’явиться на екрані ведучого. ✓ — ви вже відповіли.</p>' +
+      list.map(k => `<button class="tpick" data-p="${k}" style="border-left-color:${myAns(+k) !== undefined ? "#5fae6a" : "#2f5d9a"}"><b>${myAns(+k) !== undefined ? "✓ " : ""}Слайд ${k}. ${esc(S[k].title)}</b><span>${esc(S[k].q || "")}</span></button>`).join("");
+    w.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { pick = +b.dataset.p; renderPart(true); window.scrollTo(0, 0); });
+    return;
+  }
+  const s = tab === "all" ? pick : state.slide, c = S[s], key = s + "|" + since(s) + "|" + online;
+  if(tab === "all" && !force) return;
   if(!force && key === lastKey) return;
-  lastKey = key;
-  let h = netNote() + `<img class="thumb" src="img/${s}.jpg" alt="Слайд ${s}">`;
+  lastKey = tab === "all" ? "" : key;
+  let h = netNote() + (tab === "all" ? '<button id="backAll" style="background:#fff;border:2px solid var(--line);color:var(--bd);margin-bottom:10px">← До списку опитувань</button>' : "") + `<img class="thumb" src="img/${s}.jpg" alt="Слайд ${s}">`;
+  setTimeout(() => { const bb = $("backAll"); if(bb) bb.onclick = () => { pick = 0; renderPart(true); }; }, 0);
   if(!c){ w.innerHTML = h + '<div class="info">Слідкуйте за екраном ведучого. Коли буде голосування чи завдання, воно з’явиться тут автоматично.</div>'; return; }
   if(c.type === "teams" || c.type === "pitch"){ w.innerHTML = h + '<div class="info">Час командної роботи! Перейдіть на вкладку «Моя команда».</div><button class="send" id="goTeam">Перейти до моєї команди</button>'; $("goTeam").onclick = () => { tab = "team"; renderPart(true); }; return; }
   h += `<p class="q">${esc(c.q)}</p>`;
