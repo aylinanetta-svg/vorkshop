@@ -230,7 +230,16 @@ function startPres(){
     else if(e.key === "l" || e.key === "д"){ showLink(); }
     else if(e.key === "Escape"){ panelOpen = false; $("tmenu").classList.add("hide"); $("qr").classList.add("hide"); renderPres(); }
   });
-  document.addEventListener("mousemove", () => { $("pres").classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => $("pres").classList.add("idle"), 3500); });
+  // Панель кнопок ховається сама; з'являється, коли миша внизу екрана або над панеллю. H — сховати/показати.
+  let hidden = false;
+  const pres = $("pres"), tb = $("tb");
+  const hideTb = () => { if(!tb.matches(":hover") && $("tmenu").classList.contains("hide")) pres.classList.add("idle"); };
+  const showTb = () => { if(hidden) return; pres.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(hideTb, 2000); };
+  pres.classList.add("idle");
+  document.addEventListener("mousemove", e => { if(e.clientY > window.innerHeight - 130) showTb(); });
+  tb.addEventListener("mouseenter", showTb);
+  tb.addEventListener("mouseleave", () => { clearTimeout(idleT); idleT = setTimeout(hideTb, 1200); });
+  document.addEventListener("keydown", e => { if((e.key === "h" || e.key === "р") && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){ hidden = !hidden; hidden ? pres.classList.add("idle") : showTb(); } });
   for(let i = 1; i <= N; i++){ const im = new Image(); im.src = "img/" + i + ".jpg"; }
   // відновити стан після перезавантаження сторінки
   const saved = ls.get("dw_state_" + ROOM); if(saved && typeof saved === "object"){ state = Object.assign(state, saved); }
